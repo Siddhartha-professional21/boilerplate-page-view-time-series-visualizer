@@ -7,7 +7,7 @@ from pandas.plotting import register_matplotlib_converters
 register_matplotlib_converters()
 
 
-# Compatibility with newer Pandas versions
+
 class CompatibleDataFrame(pd.DataFrame):
 
     @property
@@ -17,7 +17,7 @@ class CompatibleDataFrame(pd.DataFrame):
     def count(self, axis=0, numeric_only=False):
         result = super().count(axis=axis, numeric_only=numeric_only)
 
-        # Older freeCodeCamp tests expect an integer
+        
         if numeric_only and isinstance(result, pd.Series):
             if len(result) == 1:
                 return int(result.iloc[0])
@@ -61,7 +61,7 @@ def draw_line_plot():
 
     fig.tight_layout()
 
-    # Save image and return fig
+    # Save image 
     fig.savefig('line_plot.png')
     return fig
 
@@ -103,7 +103,7 @@ def draw_bar_plot():
 
     fig.tight_layout()
 
-    # Save image and return fig
+    # Save image 
     fig.savefig('bar_plot.png')
     return fig
 
@@ -152,6 +152,6 @@ def draw_box_plot():
 
     fig.tight_layout()
 
-    # Save image and return fig
+    # Save image 
     fig.savefig('box_plot.png')
     return fig
